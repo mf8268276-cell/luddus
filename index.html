@@ -1653,7 +1653,15 @@ let acompanhamentos = JSON.parse(
            "luddus_professores",
           JSON.stringify(professores)
         );
-        
+        localStorage.setItem(
+    "luddus_turmas",
+    JSON.stringify(turmas)
+);
+
+localStorage.setItem(
+    "luddus_acompanhamentos",
+    JSON.stringify(acompanhamentos)
+);
         }
     /* ==========================================
        ABRIR PÁGINA
