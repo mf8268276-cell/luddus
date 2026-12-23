@@ -1777,7 +1777,145 @@ document
         abrirPagina("alunos");
 
     });
+// CADASTRAR TURMAS
+document.getElementById("formTurma")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
 
+    const turma = {
+        id: Date.now(),
+        nome: document.getElementById("nomeTurma").value.trim(),
+        serie: document.getElementById("serieTurma").value.trim(),
+        professor: document.getElementById("professorTurma").value
+    };
+
+    turmas.push(turma);
+    salvarDados();
+    this.reset();
+    atualizarTudo();
+
+    alert("Turma cadastrada com sucesso!");
+});
+
+
+// VINCULAR ALUNO À TURMA
+document.getElementById("formVinculo")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const alunoId = Number(
+        document.getElementById("alunoVinculo").value
+    );
+
+    const turmaId = Number(
+        document.getElementById("turmaVinculo").value
+    );
+
+    const aluno = alunos.find(a => a.id === alunoId);
+
+    if (!aluno) {
+        alert("Selecione um aluno.");
+        return;
+    }
+
+    const turma = turmas.find(t => t.id === turmaId);
+
+    if (!turma) {
+        alert("Selecione uma turma.");
+        return;
+    }
+
+    aluno.turmaId = turma.id;
+
+    salvarDados();
+    atualizarTudo();
+
+    alert("Aluno vinculado à turma!");
+});
+
+
+// MOSTRAR TURMAS
+function renderizarTurmas() {
+    const lista = document.getElementById("listaTurmas");
+
+    if (!turmas.length) {
+        lista.innerHTML = "<p class='muted'>Nenhuma turma cadastrada.</p>";
+        return;
+    }
+
+    lista.innerHTML = turmas.map(turma => {
+        const alunosDaTurma = alunos.filter(
+            aluno => aluno.turmaId === turma.id
+        );
+
+        const professor = professores.find(
+            p => String(p.id) === String(turma.professor)
+        );
+
+        return `
+            <div class="aluno" style="margin-top:12px">
+                <h3>${escaparHTML(turma.nome)}</h3>
+                <p>${escaparHTML(turma.serie || "Série não informada")}</p>
+                <p>Professor: ${escaparHTML(professor?.nome || "Não definido")}</p>
+                <p>Alunos: ${alunosDaTurma.length}</p>
+                <ul>
+                    ${alunosDaTurma.map(a =>
+                        `<li>${escaparHTML(a.nome)}</li>`
+                    ).join("")}
+                </ul>
+            </div>
+        `;
+    }).join("");
+}
+
+
+// ATUALIZAR LISTAS DE SELEÇÃO
+function atualizarSelectsTurmas() {
+    const opcoesAlunos = alunos.map(a =>
+        `<option value="${a.id}">${escaparHTML(a.nome)}</option>`
+    ).join("");
+
+    const opcoesTurmas = turmas.map(t =>
+        `<option value="${t.id}">${escaparHTML(t.nome)}</option>`
+    ).join("");
+
+    document.getElementById("alunoVinculo").innerHTML =
+        '<option value="">Selecione o aluno</option>' + opcoesAlunos;
+
+    document.getElementById("turmaVinculo").innerHTML =
+        '<option value="">Selecione a turma</option>' + opcoesTurmas;
+
+    document.getElementById("professorTurma").innerHTML =
+        '<option value="">Selecione o professor</option>' +
+        professores.map(p =>
+            `<option value="${p.id}">${escaparHTML(p.nome)}</option>`
+        ).join("");
+
+    const selectAcompanhamento =
+        document.getElementById("alunoAcompanhamento");
+
+    const valorAtual = selectAcompanhamento.value;
+
+    selectAcompanhamento.innerHTML =
+        '<option value="">Selecione um aluno</option>' +
+        opcoesAlunos;
+
+    if (alunos.some(a => String(a.id) === valorAtual)) {
+        selectAcompanhamento.value = valorAtual;
+    }
+}
+
+
+// PROTEÇÃO PARA EXIBIR TEXTO INSERIDO PELO USUÁRIO
+function escaparHTML(valor) {
+    return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[caractere]);
+}
     /* ==========================================
        ATIVIDADES
     ========================================== */
