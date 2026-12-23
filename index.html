@@ -1916,6 +1916,114 @@ function escaparHTML(valor) {
         "'": "&#39;"
     })[caractere]);
 }
+// SALVAR ACOMPANHAMENTO
+document.getElementById("formAcompanhamento")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const alunoId = Number(
+        document.getElementById("alunoAcompanhamento").value
+    );
+
+    if (!alunoId) {
+        alert("Selecione um aluno primeiro.");
+        return;
+    }
+
+    const registro = {
+        id: Date.now(),
+        alunoId: alunoId,
+        data: document.getElementById("dataAcompanhamento").value,
+        area: document.getElementById("areaAcompanhamento").value,
+        habilidades: document.getElementById("habilidadesAcompanhamento").value.trim(),
+        dificuldades: document.getElementById("dificuldadesAcompanhamento").value.trim(),
+        evolucao: document.getElementById("evolucaoAcompanhamento").value.trim(),
+        intervencoes: document.getElementById("intervencoesAcompanhamento").value.trim(),
+        observacoes: document.getElementById("observacoesAcompanhamento").value.trim()
+    };
+
+    acompanhamentos.push(registro);
+    salvarDados();
+
+    this.reset();
+    document.getElementById("dataAcompanhamento").value =
+        new Date().toISOString().slice(0, 10);
+
+    mostrarHistorico();
+
+    alert("Acompanhamento salvo com sucesso!");
+});
+
+
+// MOSTRAR DADOS E HISTÓRICO DO ALUNO
+function mostrarHistorico() {
+    const select = document.getElementById("alunoAcompanhamento");
+    const alunoId = Number(select.value);
+
+    const dados = document.getElementById("dadosAlunoAcompanhamento");
+    const historico = document.getElementById("historicoAcompanhamento");
+
+    if (!alunoId) {
+        dados.textContent = "Selecione um aluno para visualizar seus dados.";
+        historico.textContent = "Selecione um aluno para consultar o histórico.";
+        return;
+    }
+
+    const aluno = alunos.find(a => a.id === alunoId);
+
+    if (!aluno) return;
+
+    const turma = turmas.find(t => t.id === aluno.turmaId);
+
+    dados.innerHTML = `
+        <strong>${escaparHTML(aluno.nome)}</strong><br>
+        Série: ${escaparHTML(aluno.serie || "Não informada")}<br>
+        Turma: ${escaparHTML(turma?.nome || "Não vinculada")}<br>
+        Dificuldade inicial: ${escaparHTML(aluno.dificuldade || "Não informada")}
+    `;
+
+    const registros = acompanhamentos
+        .filter(r => r.alunoId === alunoId)
+        .sort((a, b) => b.data.localeCompare(a.data));
+
+    if (!registros.length) {
+        historico.innerHTML =
+            "<p class='muted'>Ainda não existem registros para este aluno.</p>";
+        return;
+    }
+
+    historico.innerHTML = registros.map(r => `
+        <div class="atividade">
+            <span class="badge badge-roxo">
+                ${escaparHTML(r.area)}
+            </span>
+
+            <h3 style="margin-top:8px">
+                Registro de ${escaparHTML(r.data)}
+            </h3>
+
+            <p><strong>Habilidades desenvolvidas:</strong><br>
+                ${escaparHTML(r.habilidades || "Não informado")}
+            </p>
+
+            <p><strong>Dificuldades identificadas:</strong><br>
+                ${escaparHTML(r.dificuldades || "Não informado")}
+            </p>
+
+            <p><strong>Evolução observada:</strong><br>
+                ${escaparHTML(r.evolucao || "Não informado")}
+            </p>
+
+            <p><strong>Intervenções:</strong><br>
+                ${escaparHTML(r.intervencoes || "Não informado")}
+            </p>
+
+            <p><strong>Observações:</strong><br>
+                ${escaparHTML(r.observacoes || "Não informado")}
+            </p>
+        </div>
+    `).join("");
+}
     /* ==========================================
        ATIVIDADES
     ========================================== */
