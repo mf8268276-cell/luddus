@@ -1986,7 +1986,86 @@
         }).join("");
 
     }
+/* =========================
+   PROFESSORES
+========================= */
 
+document.getElementById("formProfessor").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const professor = {
+
+        id: Date.now(),
+
+        nome: document.getElementById("nomeProfessor").value.trim(),
+
+        telefone: document.getElementById("telefoneProfessor").value.trim(),
+
+        email: document.getElementById("emailProfessor").value.trim(),
+
+        turma: document.getElementById("turmaProfessor").value.trim(),
+
+        situacao: document.getElementById("situacaoProfessor").value
+
+    };
+
+    professores.push(professor);
+
+    salvarDados();
+
+    renderizarProfessores();
+
+    this.reset();
+
+    alert("Professor cadastrado com sucesso!");
+
+});
+
+
+function renderizarProfessores() {
+
+    const lista = document.getElementById("listaProfessores");
+
+    lista.innerHTML = "";
+
+    if (professores.length === 0) {
+
+        lista.textContent = "Nenhum professor cadastrado.";
+
+        return;
+
+    }
+
+    professores.forEach(professor => {
+
+        const card = document.createElement("div");
+
+        card.className = "aluno";
+
+        const nome = document.createElement("h3");
+        nome.textContent = professor.nome;
+
+        const email = document.createElement("p");
+        email.textContent = "E-mail: " + professor.email;
+
+        const telefone = document.createElement("p");
+        telefone.textContent = "Telefone: " + (professor.telefone || "Não informado");
+
+        const turma = document.createElement("p");
+        turma.textContent = "Turma: " + (professor.turma || "Não definida");
+
+        const situacao = document.createElement("span");
+        situacao.className = "badge badge-roxo";
+        situacao.textContent = professor.situacao;
+
+        card.append(nome, email, telefone, turma, situacao);
+
+        lista.appendChild(card);
+
+    });
+
+}
 
     /* ==========================================
        RENDERIZAR ATIVIDADES
