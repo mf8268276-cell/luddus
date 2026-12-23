@@ -1662,25 +1662,26 @@
             });
 
 
-        document
-            .getElementById(nome)
-            .classList.add("active");
+        const pagina = document.getElementById(nome);
 
+if (!pagina) {
+    console.error("Página não encontrada:", nome);
+    return;
+}
 
-        document
-            .querySelectorAll(".menu button")
-            .forEach(button => {
+document.querySelectorAll(".pagina").forEach(p => {
+    p.classList.remove("active");
+});
 
-                button.classList.remove("active");
+pagina.classList.add("active");
 
-            });
+document.querySelectorAll(".menu button").forEach(b => {
+    b.classList.remove("active");
+});
 
-
-        if (botao) {
-
-            botao.classList.add("active");
-
-        }
+if (botao) {
+    botao.classList.add("active");
+}
 
 
      const titulos = {
