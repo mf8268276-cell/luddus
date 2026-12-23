@@ -2761,28 +2761,40 @@ function renderizarProfessores() {
 
     function atualizarTudo() {
 
-        salvarDados();
+    salvarDados();
 
-        renderizarAlunos();
+    // ALUNOS
+    renderizarAlunos();
 
-        renderizarAtividades();
+    // ATIVIDADES
+    renderizarAtividades();
 
-        renderizarFrequencia();
+    // FREQUÊNCIA
+    renderizarFrequencia();
 
-        atualizarSelects();
+    // LISTAS E DASHBOARD
+    atualizarSelects();
 
-        atualizarDashboard();
+    atualizarDashboard();
 
-        renderizarProfessores();
+    // PROFESSORES
+    renderizarProfessores();
 
-    }
+    // NOVAS FUNÇÕES
+    atualizarSelectsTurmas();
+
+    renderizarTurmas();
+
+    mostrarHistorico();
+
+}
 
 
-    /* ==========================================
-       INICIALIZAÇÃO
-    ========================================== */
+/* ==========================================
+   INICIALIZAÇÃO
+========================================== */
 
-    atualizarTudo();
+atualizarTudo();
 
 </script>
 
