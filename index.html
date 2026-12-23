@@ -1675,6 +1675,114 @@
 
 </section>
 
+<!-- =====================================
+     TELA DE ACOMPANHAMENTO PEDAGÓGICO
+===================================== -->
+<section class="pagina" id="acompanhamento">
+
+    <div class="card">
+
+        <div class="section-title">
+            <div>
+                <h2>Acompanhamento pedagógico</h2>
+                <span class="muted">
+                    Acompanhe o desenvolvimento individual dos alunos.
+                </span>
+            </div>
+        </div>
+
+        <div class="campo">
+            <label>Selecionar aluno *</label>
+            <select id="alunoAcompanhamento" required>
+                <option value="">Selecione um aluno</option>
+            </select>
+        </div>
+
+        <div class="card" style="margin-top:15px">
+            <h3>Dados do aluno</h3>
+            <div id="dadosAlunoAcompanhamento">
+                Selecione um aluno para visualizar seus dados.
+            </div>
+        </div>
+
+        <form id="formAcompanhamento">
+
+            <div class="form-grid">
+
+                <div class="campo">
+                    <label>Data do registro *</label>
+                    <input type="date" id="dataAcompanhamento" required>
+                </div>
+
+                <div class="campo">
+                    <label>Área de aprendizagem *</label>
+                    <select id="areaAcompanhamento" required>
+                        <option value="">Selecione</option>
+                        <option value="Leitura">Leitura</option>
+                        <option value="Escrita">Escrita</option>
+                        <option value="Matemática">Matemática</option>
+                        <option value="Linguagem">Linguagem</option>
+                        <option value="Coordenação motora">Coordenação motora</option>
+                        <option value="Socioemocional">Socioemocional</option>
+                        <option value="Outras">Outras</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="campo">
+                <label>Habilidades desenvolvidas</label>
+                <textarea id="habilidadesAcompanhamento" rows="3"></textarea>
+            </div>
+
+            <div class="campo">
+                <label>Dificuldades identificadas</label>
+                <textarea id="dificuldadesAcompanhamento" rows="3"></textarea>
+            </div>
+
+            <div class="campo">
+                <label>Evolução observada</label>
+                <textarea id="evolucaoAcompanhamento" rows="3"></textarea>
+            </div>
+
+            <div class="campo">
+                <label>Intervenções realizadas</label>
+                <textarea id="intervencoesAcompanhamento" rows="3"></textarea>
+            </div>
+
+            <div class="campo">
+                <label>Observações</label>
+                <textarea id="observacoesAcompanhamento" rows="3"></textarea>
+            </div>
+
+            <div class="acoes">
+                <button type="reset" class="btn secondary">
+                    Limpar
+                </button>
+
+                <button type="submit" class="btn">
+                    Salvar acompanhamento
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+    <div class="card" style="margin-top:20px">
+
+        <div class="section-title">
+            <h2>Histórico pedagógico</h2>
+        </div>
+
+        <div id="historicoAcompanhamento">
+            Selecione um aluno para consultar o histórico.
+        </div>
+
+    </div>
+
+</section>
+
         </div>
 
     </main>
