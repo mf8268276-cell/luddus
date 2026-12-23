@@ -1619,8 +1619,11 @@
 
     let atividades = JSON.parse(
         localStorage.getItem("luddus_atividades")
+    ) || [];            
+    
+   let professores = JSON.parse(
+    localStorage.getItem("luddus_professores")
     ) || [];
-
 
     /* ==========================================
        SALVAR
