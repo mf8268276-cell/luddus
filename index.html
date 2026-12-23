@@ -2420,84 +2420,165 @@ function mostrarHistorico() {
 
     }
 /* =========================
-   PROFESSORES
+   PROFESSORES E MURAL
 ========================= */
 
-document.getElementById("formProfessor").addEventListener("submit", function(event) {
+const formularioProfessor = document.getElementById("formProfessor");
 
+formularioProfessor.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const professor = {
+    const arquivo = document.getElementById("fotoProfessor").files[0];
 
-        id: Date.now(),
+    if (arquivo && !arquivo.type.startsWith("image/")) {
+        alert("Selecione uma imagem válida.");
+        return;
+    }
 
-        nome: document.getElementById("nomeProfessor").value.trim(),
+    if (arquivo && arquivo.size > 1024 * 1024) {
+        alert("A foto deve ter no máximo 1 MB nesta versão.");
+        return;
+    }
 
-        telefone: document.getElementById("telefoneProfessor").value.trim(),
+    function salvarProfessor(foto) {
+        const professor = {
+            id: Date.now(),
+            nome: document.getElementById("nomeProfessor").value.trim(),
+            telefone: document.getElementById("telefoneProfessor").value.trim(),
+            email: document.getElementById("emailProfessor").value.trim(),
+            turma: document.getElementById("turmaProfessor").value.trim(),
+            situacao: document.getElementById("situacaoProfessor").value,
+            foto: foto || "",
+            apresentacao: document.getElementById("apresentacaoProfessor").value.trim(),
+            funcao: document.getElementById("funcaoProfessor").value.trim()
+        };
 
-        email: document.getElementById("emailProfessor").value.trim(),
+        professores.push(professor);
 
-        turma: document.getElementById("turmaProfessor").value.trim(),
+        try {
+            salvarDados();
+            renderizarProfessores();
+            renderizarMuralPublico();
+            formularioProfessor.reset();
+            alert("Professor cadastrado com sucesso!");
+        } catch (erro) {
+            professores.pop();
+            alert("Não foi possível salvar. O armazenamento pode estar cheio.");
+        }
+    }
 
-        situacao: document.getElementById("situacaoProfessor").value
+    if (arquivo) {
+        const leitor = new FileReader();
 
-    };
+        leitor.onload = function() {
+            salvarProfessor(leitor.result);
+        };
 
-    professores.push(professor);
+        leitor.onerror = function() {
+            alert("Não foi possível carregar a foto.");
+        };
 
-    salvarDados();
-
-    renderizarProfessores();
-
-    this.reset();
-
-    alert("Professor cadastrado com sucesso!");
-
+        leitor.readAsDataURL(arquivo);
+    } else {
+        salvarProfessor("");
+    }
 });
 
 
 function renderizarProfessores() {
-
     const lista = document.getElementById("listaProfessores");
+
+    if (!lista) return;
 
     lista.innerHTML = "";
 
-    if (professores.length === 0) {
-
+    if (!professores.length) {
         lista.textContent = "Nenhum professor cadastrado.";
-
         return;
-
     }
 
     professores.forEach(professor => {
-
         const card = document.createElement("div");
-
         card.className = "aluno";
+
+        if (professor.foto) {
+            const foto = document.createElement("img");
+            foto.src = professor.foto;
+            foto.alt = "Foto de " + professor.nome;
+            foto.style.width = "100px";
+            foto.style.height = "100px";
+            foto.style.objectFit = "cover";
+            foto.style.borderRadius = "50%";
+            card.appendChild(foto);
+        }
 
         const nome = document.createElement("h3");
         nome.textContent = professor.nome;
 
-        const email = document.createElement("p");
-        email.textContent = "E-mail: " + professor.email;
-
-        const telefone = document.createElement("p");
-        telefone.textContent = "Telefone: " + (professor.telefone || "Não informado");
+        const funcao = document.createElement("p");
+        funcao.textContent = professor.funcao || "Professor(a)";
 
         const turma = document.createElement("p");
         turma.textContent = "Turma: " + (professor.turma || "Não definida");
 
         const situacao = document.createElement("span");
         situacao.className = "badge badge-roxo";
-        situacao.textContent = professor.situacao;
+        situacao.textContent = professor.situacao || "Ativo";
 
-        card.append(nome, email, telefone, turma, situacao);
-
+        card.append(nome, funcao, turma, situacao);
         lista.appendChild(card);
-
     });
+}
 
+
+/* =========================
+   MURAL PÚBLICO
+========================= */
+
+function renderizarMuralPublico() {
+    const mural = document.getElementById("muralProfessores");
+
+    if (!mural) return;
+
+    mural.innerHTML = "";
+
+    const equipe = professores.filter(p =>
+        p.situacao === "Ativo"
+    );
+
+    if (!equipe.length) {
+        mural.textContent = "Nossa equipe será apresentada em breve.";
+        return;
+    }
+
+    equipe.forEach(professor => {
+        const card = document.createElement("div");
+        card.className = "aluno";
+
+        if (professor.foto) {
+            const foto = document.createElement("img");
+            foto.src = professor.foto;
+            foto.alt = "Foto de " + professor.nome;
+            foto.style.width = "130px";
+            foto.style.height = "130px";
+            foto.style.objectFit = "cover";
+            foto.style.borderRadius = "50%";
+            card.appendChild(foto);
+        }
+
+        const nome = document.createElement("h3");
+        nome.textContent = professor.nome;
+
+        const funcao = document.createElement("p");
+        funcao.textContent = professor.funcao || "Professor(a)";
+
+        const apresentacao = document.createElement("p");
+        apresentacao.textContent =
+            professor.apresentacao || "Conheça nossa equipe pedagógica.";
+
+        card.append(nome, funcao, apresentacao);
+        mural.appendChild(card);
+    });
 }
 
     /* ==========================================
