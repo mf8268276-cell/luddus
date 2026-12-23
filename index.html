@@ -1729,85 +1729,54 @@ function abrirMenu() {
        MATRÍCULA
     ========================================== */
 
-    document
-        .getElementById("formMatricula")
-        .addEventListener("submit", function(event) {
 
-            event.preventDefault();
+document
+    .getElementById("formMatricula")
+    .addEventListener("submit", function(event) {
 
+        event.preventDefault();
 
-            const aluno = {
+        const aluno = {
 
-                id: Date.now(),
+            id: Date.now(),
 
-                nome:
-                    document
-                    .getElementById("nomeAluno")
-                    .value,
+            nome: document.getElementById("nomeAluno").value.trim(),
 
-                nascimento:
-                    document
-                    .getElementById("dataNascimento")
-                    .value,
+            nascimento: document.getElementById("dataNascimento").value,
 
-                responsavel:
-                    document
-                    .getElementById("responsavel")
-                    .value,
+            responsavel: document.getElementById("responsavel").value.trim(),
 
-                telefone:
-                    document
-                    .getElementById("telefone")
-                    .value,
+            telefone: document.getElementById("telefone").value.trim(),
 
-                escola:
-                    document
-                    .getElementById("escola")
-                    .value,
+            escola: document.getElementById("escola").value.trim(),
 
-                serie:
-                    document
-                    .getElementById("serie")
-                    .value,
+            serie: document.getElementById("serie").value,
 
-                dificuldade:
-                    document
-                    .getElementById("dificuldade")
-                    .value,
+            dificuldade: document.getElementById("dificuldade").value,
 
-                nivel:
-                    document
-                    .getElementById("nivel")
-                    .value,
+            nivel: document.getElementById("nivel").value,
 
-                observacoes:
-                    document
-                    .getElementById("observacoes")
-                    .value,
+            observacoes: document.getElementById("observacoes").value.trim(),
 
-                presencas: 0,
+            presencas: 0,
 
-                faltas: 0
+            faltas: 0
 
-            };
+        };
 
+        alunos.push(aluno);
 
-            alunos.push(aluno);
+        salvarDados();
 
-            salvarDados();
+        this.reset();
 
-            this.reset();
+        atualizarTudo();
 
-            atualizarTudo();
+        alert("Matrícula realizada com sucesso!");
 
-            alert(
-                "Matrícula realizada com sucesso!"
-            );
+        abrirPagina("alunos");
 
-            abrirPagina("alunos");
-
-        });
-
+    });
 
     /* ==========================================
        ATIVIDADES
