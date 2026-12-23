@@ -1661,80 +1661,68 @@ let acompanhamentos = JSON.parse(
 localStorage.setItem(
     "luddus_acompanhamentos",
     JSON.stringify(acompanhamentos)
-);
-        }
-    /* ==========================================
-       ABRIR PÁGINA
-    ========================================== */
 
-    function abrirPagina(nome, botao) {
+    );
 
-        document
-            .querySelectorAll(".pagina")
-            .forEach(pagina => {
-
-                pagina.classList.remove("active");
-
-            });
-
-
-        const pagina = document.getElementById(nome);
-
-if (!pagina) {
-    console.error("Página não encontrada:", nome);
-    return;
 }
 
-document.querySelectorAll(".pagina").forEach(p => {
-    p.classList.remove("active");
-});
+    /* ==========================================
+   ABRIR PÁGINA
+========================================== */
 
-pagina.classList.add("active");
+function abrirPagina(nome, botao) {
 
-document.querySelectorAll(".menu button").forEach(b => {
-    b.classList.remove("active");
-});
+    document.querySelectorAll(".pagina").forEach(pagina => {
+        pagina.classList.remove("active");
+    });
 
-if (botao) {
-    botao.classList.add("active");
+    const pagina = document.getElementById(nome);
+
+    if (!pagina) {
+        console.error("Página não encontrada:", nome);
+        return;
+    }
+
+    pagina.classList.add("active");
+
+    document.querySelectorAll(".menu button").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    if (botao) {
+        botao.classList.add("active");
+    }
+
+    const titulos = {
+        inicio: "Visão geral",
+        matriculas: "Matrículas",
+        alunos: "Alunos",
+        atividades: "Atividades",
+        frequencia: "Frequência",
+        relatorios: "Relatórios",
+        professores: "Professores",
+        turmas: "Turmas",
+        acompanhamento: "Acompanhamento pedagógico"
+    };
+
+    document.getElementById("tituloPagina").textContent =
+        titulos[nome] || "Luddus";
+
+    document.getElementById("sidebar").classList.remove("open");
 }
 
 
-     const titulos = {
-    inicio: "Visão geral",
-    matriculas: "Matrículas",
-    alunos: "Alunos",
-    atividades: "Atividades",
-    frequencia: "Frequência",
-    relatorios: "Relatórios",
-    professores: "Professores",
-    turmas: "Turmas",
-    acompanhamento: "Acompanhamento pedagógico"
-};
+/* ==========================================
+   MENU MOBILE
+========================================== */
 
-        document.getElementById(
-            "tituloPagina"
-        ).textContent = titulos[nome];
+function abrirMenu() {
 
+    document
+        .getElementById("sidebar")
+        .classList.toggle("open");
 
-        document
-            .getElementById("sidebar")
-            .classList.remove("open");
-
-    }
-
-
-    /* ==========================================
-       MENU MOBILE
-    ========================================== */
-
-    function abrirMenu() {
-
-        document
-            .getElementById("sidebar")
-            .classList.toggle("open");
-
-    }
+}
 
 
     /* ==========================================
