@@ -3377,6 +3377,18 @@ async function carregarProfessoresBanco() {
         
        renderizarProfessores();
        renderizarMuralPublico();
+
+      const seletorProfessor = document.getElementById("professorTurma");
+
+     seletorProfessor.innerHTML =
+    '<option value="">Selecione o professor</option>' +
+    professores
+        .filter(professor => professor.situacao === "Ativo")
+        .map(professor =>
+            `<option value="${professor.id}">${escaparHTML(professor.nome)}</option>`
+        )
+        .join("");
+       
     
     } catch (erro) {
         console.error("Erro ao carregar professores:", erro);
