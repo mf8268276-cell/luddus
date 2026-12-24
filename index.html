@@ -3314,12 +3314,59 @@ function renderizarMuralPublico() {
 
 }
 
+async function carregarAlunosBanco() {
+
+    try {
+
+        const resposta = await fetch("listar_alunos.php", {
+            credentials: "same-origin"
+        });
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao consultar o banco.");
+        }
+
+        const resultado = await resposta.json();
+
+        if (!resultado.sucesso) {
+            throw new Error("Não foi possível carregar os alunos.");
+        }
+
+        alunos = resultado.alunos.map(aluno => ({
+            id: Number(aluno.id),
+            nome: aluno.nome,
+            nascimento: aluno.data_nascimento,
+            responsavel: aluno.responsavel,
+            telefone: aluno.telefone_responsavel,
+            escola: aluno.escola || "",
+            serie: aluno.serie || "",
+            dificuldade: aluno.dificuldade || "",
+            nivel: aluno.nivel || "",
+            observacoes: aluno.observacoes || "",
+            presencas: 0,
+            faltas: 0
+        }));
+
+        atualizarTudo();
+
+    } catch (erro) {
+
+        console.error(erro);
+
+        alert("Não foi possível carregar os alunos do banco de dados.");
+
+        atualizarTudo();
+
+    }
+
+}
+
 
 /* ==========================================
    INICIALIZAÇÃO
 ========================================== */
 
-atualizarTudo();
+carregarAlunosBanco();
 
 </script>
 
