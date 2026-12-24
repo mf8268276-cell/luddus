@@ -3477,8 +3477,10 @@ async function carregarAlunosBanco() {
 ========================================== */
 
 carregarAlunosBanco();
-carregarProfessoresBanco();
 
+carregarProfessoresBanco().then(() => {
+    carregarTurmasBanco();
+});
 
 </script>
 
