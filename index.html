@@ -2305,66 +2305,73 @@ function mostrarHistorico() {
        ATIVIDADES
     ========================================== */
 
-    document
-        .getElementById("formAtividade")
-        .addEventListener("submit", function(event) {
+    
+document
+    .getElementById("formAtividade")
+    .addEventListener("submit", async function(event) {
 
-            event.preventDefault();
+        event.preventDefault();
 
+        const dados = new FormData();
 
-            const atividade = {
+        dados.append(
+            "aluno_id",
+            document.getElementById("alunoAtividade").value
+        );
 
-                id: Date.now(),
+        dados.append(
+            "componente",
+            document.getElementById("componente").value
+        );
 
-                aluno:
-                    Number(
-                        document
-                        .getElementById("alunoAtividade")
-                        .value
-                    ),
+        dados.append(
+            "habilidade",
+            document.getElementById("habilidade").value.trim()
+        );
 
-                componente:
-                    document
-                    .getElementById("componente")
-                    .value,
+        dados.append(
+            "titulo",
+            document.getElementById("tituloAtividade").value.trim()
+        );
 
-                habilidade:
-                    document
-                    .getElementById("habilidade")
-                    .value,
+        dados.append(
+            "enunciado",
+            document.getElementById("enunciado").value.trim()
+        );
 
-                titulo:
-                    document
-                    .getElementById("tituloAtividade")
-                    .value,
+        dados.append(
+            "objetivo",
+            document.getElementById("objetivo").value.trim()
+        );
 
-                enunciado:
-                    document
-                    .getElementById("enunciado")
-                    .value,
+        try {
 
-                objetivo:
-                    document
-                    .getElementById("objetivo")
-                    .value
+            const resposta = await fetch("salvar_atividade.php", {
+                method: "POST",
+                body: dados,
+                credentials: "same-origin"
+            });
 
-            };
+            const resultado = await resposta.json();
 
-
-            atividades.push(atividade);
-
-            salvarDados();
+            if (!resposta.ok || !resultado.sucesso) {
+                alert(resultado.mensagem || "Erro ao salvar atividade.");
+                return;
+            }
 
             this.reset();
 
-            atualizarTudo();
+            alert(resultado.mensagem);
 
-            alert(
-                "Atividade criada com sucesso!"
-            );
+        } catch (erro) {
 
-        });
+            console.error("Erro ao salvar atividade:", erro);
 
+            alert("Erro de comunicação com o servidor.");
+
+        }
+
+    });
 
     /* ==========================================
        RENDERIZAR ALUNOS
