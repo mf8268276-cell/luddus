@@ -2449,7 +2449,7 @@ function mostrarHistorico() {
 
 const formularioProfessor = document.getElementById("formProfessor");
 
-formularioProfessor.addEventListener("submit", function(event) {
+formularioProfessor.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const arquivo = document.getElementById("fotoProfessor").files[0];
@@ -2460,34 +2460,42 @@ formularioProfessor.addEventListener("submit", function(event) {
     }
 
     if (arquivo && arquivo.size > 1024 * 1024) {
-        alert("A foto deve ter no máximo 1 MB nesta versão.");
+        alert("A foto deve ter no máximo 1 MB.");
         return;
     }
 
-    function salvarProfessor(foto) {
-        const professor = {
-            id: Date.now(),
-            nome: document.getElementById("nomeProfessor").value.trim(),
-            telefone: document.getElementById("telefoneProfessor").value.trim(),
-            email: document.getElementById("emailProfessor").value.trim(),
-            turma: document.getElementById("turmaProfessor").value.trim(),
-            situacao: document.getElementById("situacaoProfessor").value,
-            foto: foto || "",
-            apresentacao: document.getElementById("apresentacaoProfessor").value.trim(),
-            funcao: document.getElementById("funcaoProfessor").value.trim()
-        };
+    const dados = new FormData();
 
-        professores.push(professor);
+    dados.append("nome", document.getElementById("nomeProfessor").value.trim());
+    dados.append("email", document.getElementById("emailProfessor").value.trim());
+    dados.append("senha", document.getElementById("senhaProfessor").value);
+    dados.append("telefone", document.getElementById("telefoneProfessor").value.trim());
+    dados.append("turma", document.getElementById("turmaProfessor").value.trim());
+    dados.append("funcao", document.getElementById("funcaoProfessor").value.trim());
+    dados.append("apresentacao", document.getElementById("apresentacaoProfessor").value.trim());
+    dados.append("situacao", document.getElementById("situacaoProfessor").value);
+
+    async function enviarCadastro(foto) {
+        dados.append("foto", foto);
 
         try {
-            salvarDados();
-            renderizarProfessores();
-            renderizarMuralPublico();
+            const resposta = await fetch("salvar_professor.php", {
+                method: "POST",
+                body: dados
+            });
+
+            const resultado = await resposta.json();
+
+            if (!resposta.ok || !resultado.sucesso) {
+                alert(resultado.mensagem || "Não foi possível cadastrar.");
+                return;
+            }
+
             formularioProfessor.reset();
-            alert("Professor cadastrado com sucesso!");
+            alert(resultado.mensagem);
+
         } catch (erro) {
-            professores.pop();
-            alert("Não foi possível salvar. O armazenamento pode estar cheio.");
+            alert("Erro de comunicação com o servidor. Tente novamente.");
         }
     }
 
@@ -2495,7 +2503,7 @@ formularioProfessor.addEventListener("submit", function(event) {
         const leitor = new FileReader();
 
         leitor.onload = function() {
-            salvarProfessor(leitor.result);
+            enviarCadastro(leitor.result);
         };
 
         leitor.onerror = function() {
@@ -2504,7 +2512,7 @@ formularioProfessor.addEventListener("submit", function(event) {
 
         leitor.readAsDataURL(arquivo);
     } else {
-        salvarProfessor("");
+        enviarCadastro("");
     }
 });
 
