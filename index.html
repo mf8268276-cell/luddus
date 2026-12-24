@@ -3347,8 +3347,11 @@ async function carregarProfessoresBanco() {
             foto: professor.foto || "",
             apresentacao: professor.apresentacao || "",
             funcao: professor.funcao || ""
-        }));
-
+        }));    
+        
+       renderizarProfessores();
+       renderizarMuralPublico();
+    
     } catch (erro) {
         console.error("Erro ao carregar professores:", erro);
         alert("Não foi possível carregar a lista de professores.");
