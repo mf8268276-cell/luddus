@@ -2014,26 +2014,52 @@ document
         }
 
     });
+
 // CADASTRAR TURMAS
 document.getElementById("formTurma")
-.addEventListener("submit", function(event) {
+.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const turma = {
-        id: Date.now(),
-        nome: document.getElementById("nomeTurma").value.trim(),
-        serie: document.getElementById("serieTurma").value.trim(),
-        professor: document.getElementById("professorTurma").value
-    };
+    const dados = new FormData();
 
-    turmas.push(turma);
-    salvarDados();
-    this.reset();
-    atualizarTudo();
+    dados.append(
+        "nome",
+        document.getElementById("nomeTurma").value.trim()
+    );
 
-    alert("Turma cadastrada com sucesso!");
+    dados.append(
+        "serie",
+        document.getElementById("serieTurma").value.trim()
+    );
+
+    dados.append(
+        "professor_id",
+        document.getElementById("professorTurma").value
+    );
+
+    try {
+        const resposta = await fetch("salvar_turma.php", {
+            method: "POST",
+            body: dados,
+            credentials: "same-origin"
+        });
+
+        const resultado = await resposta.json();
+
+        if (!resposta.ok || !resultado.sucesso) {
+            alert(resultado.mensagem || "Erro ao cadastrar turma.");
+            return;
+        }
+
+        this.reset();
+
+        alert(resultado.mensagem);
+
+    } catch (erro) {
+        console.error(erro);
+        alert("Erro de comunicação com o servidor.");
+    }
 });
-
 
 // VINCULAR ALUNO À TURMA
 document.getElementById("formVinculo")
