@@ -3384,6 +3384,46 @@ async function carregarProfessoresBanco() {
     }
 }
 
+async function carregarTurmasBanco() {
+    try {
+        const resposta = await fetch("listar_turmas.php", {
+            credentials: "same-origin"
+        });
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao consultar turmas.");
+        }
+
+        const resultado = await resposta.json();
+
+        if (!resultado.sucesso) {
+            throw new Error("Não foi possível carregar as turmas.");
+        }
+
+        turmas = resultado.turmas.map(turma => ({
+            id: Number(turma.id),
+            nome: turma.nome,
+            serie: turma.serie || "",
+            professor: turma.professor || "",
+            situacao: turma.situacao || "Ativa"
+        }));
+
+        renderizarTurmas();
+
+        const seletor = document.getElementById("turmaVinculo");
+
+        seletor.innerHTML =
+            '<option value="">Selecione a turma</option>' +
+            turmas.map(turma =>
+                `<option value="${turma.id}">${escaparHTML(turma.nome)}</option>`
+            ).join("");
+
+    } catch (erro) {
+        console.error("Erro ao carregar turmas:", erro);
+        alert("Não foi possível carregar as turmas do banco de dados.");
+    }
+}
+
 async function carregarAlunosBanco() {
 
     try {
