@@ -3504,6 +3504,47 @@ async function carregarAlunosBanco() {
 
 }
 
+async function carregarAtividadesBanco() {
+
+    try {
+
+        const resposta = await fetch("listar_atividades.php", {
+            credentials: "same-origin"
+        });
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao consultar atividades.");
+        }
+
+        const resultado = await resposta.json();
+
+        if (!resultado.sucesso) {
+            throw new Error("Não foi possível carregar as atividades.");
+        }
+
+        atividades = resultado.atividades.map(atividade => ({
+            id: Number(atividade.id),
+            aluno: Number(atividade.aluno_id),
+            alunoNome: atividade.aluno_nome || "",
+            componente: atividade.componente || "",
+            habilidade: atividade.habilidade || "",
+            titulo: atividade.titulo || "",
+            enunciado: atividade.enunciado || "",
+            objetivo: atividade.objetivo || ""
+        }));
+
+        atualizarTudo();
+
+    } catch (erro) {
+
+        console.error(erro);
+
+        alert("Não foi possível carregar as atividades do banco de dados.");
+
+    }
+
+}
+
 
 /* ==========================================
    INICIALIZAÇÃO
