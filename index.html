@@ -2061,9 +2061,10 @@ document.getElementById("formTurma")
     }
 });
 
+
 // VINCULAR ALUNO À TURMA
 document.getElementById("formVinculo")
-.addEventListener("submit", function(event) {
+.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const alunoId = Number(
@@ -2074,26 +2075,39 @@ document.getElementById("formVinculo")
         document.getElementById("turmaVinculo").value
     );
 
-    const aluno = alunos.find(a => a.id === alunoId);
-
-    if (!aluno) {
-        alert("Selecione um aluno.");
+    if (!alunoId || !turmaId) {
+        alert("Selecione um aluno e uma turma.");
         return;
     }
 
-    const turma = turmas.find(t => t.id === turmaId);
+    const dados = new FormData();
+    dados.append("aluno_id", alunoId);
+    dados.append("turma_id", turmaId);
 
-    if (!turma) {
-        alert("Selecione uma turma.");
-        return;
+    try {
+        const resposta = await fetch("vincular_aluno_turma.php", {
+            method: "POST",
+            body: dados,
+            credentials: "same-origin"
+        });
+
+        const resultado = await resposta.json();
+
+        if (!resposta.ok || !resultado.sucesso) {
+            alert(resultado.mensagem || "Não foi possível vincular o aluno.");
+            return;
+        }
+
+        await carregarAlunosBanco();
+
+        document.getElementById("formVinculo").reset();
+
+        alert(resultado.mensagem);
+
+    } catch (erro) {
+        console.error("Erro ao vincular aluno:", erro);
+        alert("Erro de comunicação com o servidor.");
     }
-
-    aluno.turmaId = turma.id;
-
-    salvarDados();
-    atualizarTudo();
-
-    alert("Aluno vinculado à turma!");
 });
 
 
