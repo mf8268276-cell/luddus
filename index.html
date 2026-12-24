@@ -1974,49 +1974,45 @@ function abrirMenu() {
 
 document
     .getElementById("formMatricula")
-    .addEventListener("submit", function(event) {
+    .addEventListener("submit", async function(event) {
 
         event.preventDefault();
 
-        const aluno = {
+        const dados = new URLSearchParams();
 
-            id: Date.now(),
+        dados.append("nome", document.getElementById("nomeAluno").value.trim());
+        dados.append("nascimento", document.getElementById("dataNascimento").value);
+        dados.append("responsavel", document.getElementById("responsavel").value.trim());
+        dados.append("telefone", document.getElementById("telefone").value.trim());
+        dados.append("escola", document.getElementById("escola").value.trim());
+        dados.append("serie", document.getElementById("serie").value);
+        dados.append("dificuldade", document.getElementById("dificuldade").value);
+        dados.append("nivel", document.getElementById("nivel").value);
+        dados.append("observacoes", document.getElementById("observacoes").value.trim());
 
-            nome: document.getElementById("nomeAluno").value.trim(),
+        try {
+            const resposta = await fetch("salvar_aluno.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+                },
+                body: dados.toString()
+            });
 
-            nascimento: document.getElementById("dataNascimento").value,
+            const resultado = await resposta.json();
 
-            responsavel: document.getElementById("responsavel").value.trim(),
+            if (!resposta.ok || !resultado.sucesso) {
+                throw new Error(resultado.mensagem || "Erro ao salvar.");
+            }
 
-            telefone: document.getElementById("telefone").value.trim(),
+            this.reset();
 
-            escola: document.getElementById("escola").value.trim(),
+            alert(resultado.mensagem);
 
-            serie: document.getElementById("serie").value,
-
-            dificuldade: document.getElementById("dificuldade").value,
-
-            nivel: document.getElementById("nivel").value,
-
-            observacoes: document.getElementById("observacoes").value.trim(),
-
-            presencas: 0,
-
-            faltas: 0
-
-        };
-
-        alunos.push(aluno);
-
-        salvarDados();
-
-        this.reset();
-
-        atualizarTudo();
-
-        alert("Matrícula realizada com sucesso!");
-
-        abrirPagina("alunos");
+        } catch (erro) {
+            alert("Não foi possível salvar a matrícula. Tente novamente.");
+            console.error(erro);
+        }
 
     });
 // CADASTRAR TURMAS
