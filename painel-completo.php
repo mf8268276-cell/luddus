@@ -90,6 +90,8 @@ if (
             top: 0;
             bottom: 0;
             z-index: 100;
+            overflow-y: auto;
+            padding-bottom: 90px;
         }
 
         .logo-area {
