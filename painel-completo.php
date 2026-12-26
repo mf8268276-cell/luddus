@@ -2022,7 +2022,11 @@ function abrirMenu() {
                 headers: {
                     "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
                 },
-                body: dados.toString()
+                if (alunoEmEdicao !== null) {
+    dados.append("id", alunoEmEdicao);
+}
+
+body: dados.toString()
             });
 
             const resultado = await resposta.json();
