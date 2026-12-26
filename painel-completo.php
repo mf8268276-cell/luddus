@@ -2410,6 +2410,37 @@ document
         }
 
     });
+    let alunoEmEdicao = null;
+
+function editarAluno(id) {
+    const aluno = alunos.find(
+        item => Number(item.id) === Number(id)
+    );
+
+    if (!aluno) {
+        alert("Aluno não encontrado.");
+        return;
+    }
+
+    alunoEmEdicao = aluno.id;
+
+    document.getElementById("btnSalvarAluno").textContent = "Salvar alterações";
+
+    document.getElementById("nomeAluno").value = aluno.nome || "";
+    document.getElementById("dataNascimento").value = aluno.nascimento || "";
+    document.getElementById("responsavel").value = aluno.responsavel || "";
+    document.getElementById("telefone").value = aluno.telefone || "";
+    document.getElementById("escola").value = aluno.escola || "";
+    document.getElementById("serie").value = aluno.serie || "";
+    document.getElementById("dificuldade").value = aluno.dificuldade || "";
+    document.getElementById("nivel").value = aluno.nivel || "";
+    document.getElementById("observacoes").value = aluno.observacoes || "";
+
+    document.getElementById("nomeAluno").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
 
     /* ==========================================
        RENDERIZAR ALUNOS
