@@ -1177,6 +1177,7 @@ if (
                             <button
                                 type="submit"
                                 class="btn">
+                                id="btnSalvarAluno">
 
                                 Salvar matrícula
 
