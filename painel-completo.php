@@ -2015,7 +2015,9 @@ function abrirMenu() {
         dados.append("observacoes", document.getElementById("observacoes").value.trim());
 
         try {
-            const resposta = await fetch("salvar_aluno.php", {
+            const resposta = await fetch(
+    alunoEmEdicao !== null ? "editar_aluno.php" : "salvar_aluno.php",
+    {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
