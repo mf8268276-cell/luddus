@@ -1,4 +1,4 @@
-#
+=#
 <?php
 session_start();
 
@@ -1215,12 +1215,10 @@ if (
                     </div>
 
                     <button
-                        class="btn"
-                        onclick="abrirPagina('matriculas')">
-
-                        + Nova matrícula
-
-                    </button>
+                      class="btn"
+                      onclick="novaMatricula()">
+                     + Nova matrícula
+                      </button>
 
                 </div>
 
