@@ -177,14 +177,13 @@ if (
             width: 28px;
         }
 
-        .sidebar-footer {
-            position: absolute;
-            bottom: 20px;
-            left: 20px;
-            right: 20px;
-            color: #d8cbed;
-            font-size: 11px;
-            line-height: 1.5;
+    .sidebar-footer {
+    position: static;
+    margin-top: 20px;
+    color: #d8cbed;
+    font-size: 11px;
+    line-height: 1.5;
+
         }
 
         /* =========================
