@@ -2529,9 +2529,9 @@ formularioProfessor.addEventListener("submit", async function(event) {
         return;
     }
 
-    if (arquivo && arquivo.size > 1024 * 1024) {
-        alert("A foto deve ter no máximo 1 MB.");
-        return;
+    if (arquivo && arquivo.size > 5 * 1024 * 1024) {
+    alert("A foto deve ter no máximo 5 MB.");
+    return;
     }
 
     const dados = new FormData();
