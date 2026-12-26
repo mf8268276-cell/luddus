@@ -1,4 +1,4 @@
-
+#
 <?php
 session_start();
 
@@ -2015,7 +2015,13 @@ function abrirMenu() {
         dados.append("nivel", document.getElementById("nivel").value);
         dados.append("observacoes", document.getElementById("observacoes").value.trim());
 
-        try {
+        try { 
+            
+    if (alunoEmEdicao !== null) {
+        dados.append("id", alunoEmEdica=aluno.id;
+        document.getElementById("btnSalvarAluno").textContent = "Salvar alterações";
+    }
+
             const resposta = await fetch(
     alunoEmEdicao !== null ? "editar_aluno.php" : "salvar_aluno.php",
     {
@@ -2023,11 +2029,9 @@ function abrirMenu() {
                 headers: {
                     "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
                 },
-                if (alunoEmEdicao !== null) {
-    dados.append("id", alunoEmEdicao);
-}
+                
 
-body: dados.toString()
+            body: dados.toString()
             });
 
             const resultado = await resposta.json();
@@ -2037,8 +2041,12 @@ body: dados.toString()
             }
 
             this.reset();
+alunoEmEdicao = null;
+document.getElementById("btnSalvarAluno").textContent = "Salvar matrícula";
+await carregarAlunosBanco();
+alert(resultado.mensagem);
 
-            alert(resultado.mensagem);
+            
 
         } catch (erro) {
             alert("Não foi possível salvar a matrícula. Tente novamente.");
