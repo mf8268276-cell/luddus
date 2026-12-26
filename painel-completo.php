@@ -705,8 +705,14 @@ if (
             <button onclick="abrirPagina('acompanhamento', this)">
                 <span class="menu-icon">📋</span>
                 Acompanhamento pedagógico
-            </button>
+            </button> 
             
+            <button onclick="window.location.href='login.html'">
+            <span class="menu-icon">👩‍🏫</span>
+            Área do Professor
+
+          </button>
+
             <button onclick="window.location.href='sair.php'">
           <span class="menu-icon">↪</span>
           Sair da conta
