@@ -2018,8 +2018,8 @@ function abrirMenu() {
         try { 
             
     if (alunoEmEdicao !== null) {
-        dados.append("id", alunoEmEdica=aluno.id;
-        document.getElementById("btnSalvarAluno").textContent = "Salvar alterações";
+        dados.append("id", alunoEmEdica);
+        
     }
 
             const resposta = await fetch(
