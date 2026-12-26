@@ -706,6 +706,12 @@ if (
                 <span class="menu-icon">📋</span>
                 Acompanhamento pedagógico
             </button>
+            
+            <button onclick="window.location.href='sair.php'">
+          <span class="menu-icon">↪</span>
+          Sair da conta
+          </button>
+        
         </nav>
 
         <div class="sidebar-footer">
